@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "B站窗口加宽",
+  "version": "1.0.2",
+  "description": "仅在普通视频页放大窗口播放器，保留上方标题和右侧推荐。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/video/BV*",
+        "https://www.bilibili.com/video/av*"
+      ],
+      "css": [
+        "layout.css"
+      ],
+      "js": [
+        "layout.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "128": "icons/128.png",
+    "64": "icons/64.png",
+    "48": "icons/48.png",
+    "40": "icons/40.png",
+    "32": "icons/32.png",
+    "24": "icons/24.png",
+    "20": "icons/20.png",
+    "16": "icons/16.png"
+  },
+  "action": {
+    "default_icon": {
+      "128": "icons/128.png",
+      "64": "icons/64.png",
+      "48": "icons/48.png",
+      "40": "icons/40.png",
+      "32": "icons/32.png",
+      "24": "icons/24.png",
+      "20": "icons/20.png",
+      "16": "icons/16.png"
+    },
+    "default_title": "B站窗口加宽"
+  }
+}

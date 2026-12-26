@@ -40,4 +40,6 @@
 
 ## 许可证
 
-[MIT](LICENSE) © 2026 V-Nevada
+BiliWide 的所有当前分发版本均采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。本项目源码公开，许可证第 2 节对 Anthropic 及其他列明的主体设有限制。使用和分发前请阅读完整条款。
+
+© 2026 V-Nevada

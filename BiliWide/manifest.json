@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "B站窗口加宽",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "仅在普通视频页放大窗口播放器，保留上方标题和右侧推荐。",
   "content_scripts": [
     {

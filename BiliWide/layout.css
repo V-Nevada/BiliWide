@@ -6,6 +6,33 @@
       min-width: 0 !important;
       width: var(--bw-video) !important;
       flex: none !important;
+      & > .video-info-container:has(> .video-info-title):has(> .video-info-meta) {
+        display: flex !important;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 12px 0 !important;
+        & > .video-info-title {
+          flex: 1 1 320px;
+          min-width: 0;
+          & .video-title { max-width: 100%; }
+        }
+        & > .video-info-meta {
+          flex: 0 0 auto;
+          width: max-content;
+          max-width: 100%;
+          margin: 0 0 0 auto !important;
+          & > .video-info-detail-list {
+            flex: 0 1 auto;
+            flex-wrap: wrap;
+            height: auto !important;
+            & > .copyright { display: flex !important; }
+            & > .video-argue:has(~ .copyright) { margin-right: 12px !important; }
+          }
+        }
+      }
       & > #playerWrap, & > #playerWrap > #bilibili-player {
         width: 100% !important;
         height: var(--bw-height) !important;

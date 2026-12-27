@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         B站窗口加宽 · BiliWide
 // @namespace    https://github.com/V-Nevada/BiliWide
-// @version      1.0.5
+// @version      1.0.6
 // @description  加宽普通视频和稍后再看播放页，保留上方标题和右侧栏。
 // @author       V-Nevada
 // @homepageURL  https://github.com/V-Nevada/BiliWide

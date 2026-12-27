@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         B站窗口加宽 · BiliWide
 // @namespace    https://github.com/V-Nevada/BiliWide
-// @version      1.0.5
+// @version      1.0.6
 // @description  加宽普通视频和稍后再看播放页，保留上方标题和右侧栏。
 // @author       V-Nevada
 // @homepageURL  https://github.com/V-Nevada/BiliWide
@@ -110,7 +110,7 @@ is furnished to do so, subject to the following conditions:
 
 (() => {
   const style = document.createElement('style');
-  style.textContent = "@media (min-width: 1100px) {\n  html[data-bw]:not(:fullscreen) #mirror-vdcon:has(#playerWrap .bpx-player-container:is([data-screen=\"normal\"], [data-screen=\"mini\"])):has(> :is(.right-container, .playlist-container--right)):not(:has(:fullscreen)) {\n    justify-content: center !important;\n    column-gap: 0 !important;\n    & > :is(.left-container, .playlist-container--left) {\n      min-width: 0 !important;\n      width: var(--bw-video) !important;\n      flex: none !important;\n      & > #playerWrap, & > #playerWrap > #bilibili-player {\n        width: 100% !important;\n        height: var(--bw-height) !important;\n      }\n    }\n    & > :is(.right-container, .playlist-container--right) {\n      flex: none !important;\n      width: var(--bw-right) !important;\n      margin-left: var(--bw-gap) !important;\n      & > .right-container-inner { width: 100% !important; }\n    }\n  }\n}";
+  style.textContent = "@media (min-width: 1100px) {\n  html[data-bw]:not(:fullscreen) #mirror-vdcon:has(#playerWrap .bpx-player-container:is([data-screen=\"normal\"], [data-screen=\"mini\"])):has(> :is(.right-container, .playlist-container--right)):not(:has(:fullscreen)) {\n    justify-content: center !important;\n    column-gap: 0 !important;\n    & > :is(.left-container, .playlist-container--left) {\n      min-width: 0 !important;\n      width: var(--bw-video) !important;\n      flex: none !important;\n      & > .video-info-container:has(> .video-info-title):has(> .video-info-meta) {\n        display: flex !important;\n        align-items: center;\n        flex-wrap: wrap;\n        gap: 4px 18px;\n        height: auto !important;\n        min-height: 0 !important;\n        padding: 12px 0 !important;\n        & > .video-info-title {\n          flex: 1 1 320px;\n          min-width: 0;\n          & .video-title { max-width: 100%; }\n        }\n        & > .video-info-meta {\n          flex: 0 0 auto;\n          width: max-content;\n          max-width: 100%;\n          margin: 0 0 0 auto !important;\n          & > .video-info-detail-list {\n            flex: 0 1 auto;\n            flex-wrap: wrap;\n            height: auto !important;\n            & > .copyright { display: flex !important; }\n            & > .video-argue:has(~ .copyright) { margin-right: 12px !important; }\n          }\n        }\n      }\n      & > #playerWrap, & > #playerWrap > #bilibili-player {\n        width: 100% !important;\n        height: var(--bw-height) !important;\n      }\n    }\n    & > :is(.right-container, .playlist-container--right) {\n      flex: none !important;\n      width: var(--bw-right) !important;\n      margin-left: var(--bw-gap) !important;\n      & > .right-container-inner { width: 100% !important; }\n    }\n  }\n}";
   (document.head || document.documentElement).appendChild(style);
 })();
 

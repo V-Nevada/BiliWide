@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         B站窗口加宽 · BiliWide
 // @namespace    https://github.com/V-Nevada/BiliWide
-// @version      1.0.4
-// @description  加宽普通视频页的播放器和评论区，保留上方标题及右侧推荐。
+// @version      1.0.5
+// @description  加宽普通视频和稍后再看播放页，保留上方标题和右侧栏。
 // @author       V-Nevada
 // @homepageURL  https://github.com/V-Nevada/BiliWide
 // @license      LicenseRef-MITNC-1.0
@@ -10,6 +10,7 @@
 // @downloadURL  https://raw.githubusercontent.com/V-Nevada/BiliWide/main/dist/BiliWide.user.js
 // @match        https://www.bilibili.com/video/BV*
 // @match        https://www.bilibili.com/video/av*
+// @match        https://www.bilibili.com/list/watchlater*
 // @run-at       document_end
 // @noframes
 // @grant        none

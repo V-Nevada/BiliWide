@@ -1,8 +1,9 @@
 @media (min-width: 1100px) {
-  html[data-bw]:not(:fullscreen) #mirror-vdcon:has(#playerWrap .bpx-player-container:is([data-screen="normal"], [data-screen="mini"])):has(> .right-container):not(:has(:fullscreen)) {
+  html[data-bw]:not(:fullscreen) #mirror-vdcon:has(#playerWrap .bpx-player-container:is([data-screen="normal"], [data-screen="mini"])):has(> :is(.right-container, .playlist-container--right)):not(:has(:fullscreen)) {
     justify-content: center !important;
     column-gap: 0 !important;
-    & > .left-container {
+    & > :is(.left-container, .playlist-container--left) {
+      min-width: 0 !important;
       width: var(--bw-video) !important;
       flex: none !important;
       & > #playerWrap, & > #playerWrap > #bilibili-player {
@@ -10,7 +11,8 @@
         height: var(--bw-height) !important;
       }
     }
-    & > .right-container {
+    & > :is(.right-container, .playlist-container--right) {
+      flex: none !important;
       width: var(--bw-right) !important;
       margin-left: var(--bw-gap) !important;
       & > .right-container-inner { width: 100% !important; }

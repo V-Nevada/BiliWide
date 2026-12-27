@@ -28,7 +28,7 @@ header = f"""// ==UserScript==
 // @name         B站窗口加宽 · BiliWide
 // @namespace    https://github.com/V-Nevada/BiliWide
 // @version      {manifest['version']}
-// @description  加宽普通视频页的播放器和评论区，保留上方标题及右侧推荐。
+// @description  {manifest['description']}
 // @author       V-Nevada
 // @homepageURL  https://github.com/V-Nevada/BiliWide
 // @license      LicenseRef-MITNC-1.0

@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         B站窗口加宽 · BiliWide
 // @namespace    https://github.com/V-Nevada/BiliWide
-// @version      1.0.4
-// @description  加宽普通视频页的播放器和评论区，保留上方标题及右侧推荐。
+// @version      1.0.5
+// @description  加宽普通视频和稍后再看播放页，保留上方标题和右侧栏。
 // @author       V-Nevada
 // @homepageURL  https://github.com/V-Nevada/BiliWide
 // @license      LicenseRef-MITNC-1.0
@@ -10,6 +10,7 @@
 // @downloadURL  https://raw.githubusercontent.com/V-Nevada/BiliWide/main/dist/BiliWide.user.js
 // @match        https://www.bilibili.com/video/BV*
 // @match        https://www.bilibili.com/video/av*
+// @match        https://www.bilibili.com/list/watchlater*
 // @run-at       document_end
 // @noframes
 // @grant        none
@@ -109,7 +110,7 @@ is furnished to do so, subject to the following conditions:
 
 (() => {
   const style = document.createElement('style');
-  style.textContent = "@media (min-width: 1100px) {\n  html[data-bw]:not(:fullscreen) #mirror-vdcon:has(#playerWrap .bpx-player-container:is([data-screen=\"normal\"], [data-screen=\"mini\"])):has(> .right-container):not(:has(:fullscreen)) {\n    justify-content: center !important;\n    column-gap: 0 !important;\n    & > .left-container {\n      width: var(--bw-video) !important;\n      flex: none !important;\n      & > #playerWrap, & > #playerWrap > #bilibili-player {\n        width: 100% !important;\n        height: var(--bw-height) !important;\n      }\n    }\n    & > .right-container {\n      width: var(--bw-right) !important;\n      margin-left: var(--bw-gap) !important;\n      & > .right-container-inner { width: 100% !important; }\n    }\n  }\n}";
+  style.textContent = "@media (min-width: 1100px) {\n  html[data-bw]:not(:fullscreen) #mirror-vdcon:has(#playerWrap .bpx-player-container:is([data-screen=\"normal\"], [data-screen=\"mini\"])):has(> :is(.right-container, .playlist-container--right)):not(:has(:fullscreen)) {\n    justify-content: center !important;\n    column-gap: 0 !important;\n    & > :is(.left-container, .playlist-container--left) {\n      min-width: 0 !important;\n      width: var(--bw-video) !important;\n      flex: none !important;\n      & > #playerWrap, & > #playerWrap > #bilibili-player {\n        width: 100% !important;\n        height: var(--bw-height) !important;\n      }\n    }\n    & > :is(.right-container, .playlist-container--right) {\n      flex: none !important;\n      width: var(--bw-right) !important;\n      margin-left: var(--bw-gap) !important;\n      & > .right-container-inner { width: 100% !important; }\n    }\n  }\n}";
   (document.head || document.documentElement).appendChild(style);
 })();
 
@@ -117,7 +118,7 @@ is furnished to do so, subject to the following conditions:
   const root = document.documentElement;
   function update() {
     const page = document.querySelector('#mirror-vdcon');
-    if (!page || !/^\/video\/(?:BV[\da-z]+|av\d+)\/?$/i.test(location.pathname)) {
+    if (!page || !/^\/(?:video\/(?:BV[\da-z]+|av\d+)|list\/watchlater)\/?$/i.test(location.pathname)) {
       root.removeAttribute('data-bw');
       return;
     }
@@ -147,7 +148,17 @@ is furnished to do so, subject to the following conditions:
     for (const el of page.querySelectorAll('.video-info-container,.bpx-player-sending-area')) observer.observe(el);
     update();
   }
-  if (document.querySelector("#mirror-vdcon")) bind();
+  // Playlist navigation may replace the player after the initial render.
+  if (location.pathname.startsWith('/list/watchlater')) {
+    const app = document.querySelector('#app') || document.body;
+    const refresh = new MutationObserver(() => {
+      observer.disconnect();
+      observer.observe(root);
+      bind();
+    });
+    refresh.observe(app, {childList: true});
+    bind();
+  } else if (document.querySelector("#mirror-vdcon")) bind();
   else {
     const mounting = new MutationObserver(() => {
       if (!document.querySelector("#mirror-vdcon")) return;

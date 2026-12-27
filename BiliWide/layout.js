@@ -2,7 +2,7 @@
   const root = document.documentElement;
   function update() {
     const page = document.querySelector('#mirror-vdcon');
-    if (!page || !/^\/video\/(?:BV[\da-z]+|av\d+)\/?$/i.test(location.pathname)) {
+    if (!page || !/^\/(?:video\/(?:BV[\da-z]+|av\d+)|list\/watchlater)\/?$/i.test(location.pathname)) {
       root.removeAttribute('data-bw');
       return;
     }
@@ -32,7 +32,17 @@
     for (const el of page.querySelectorAll('.video-info-container,.bpx-player-sending-area')) observer.observe(el);
     update();
   }
-  if (document.querySelector("#mirror-vdcon")) bind();
+  // Playlist navigation may replace the player after the initial render.
+  if (location.pathname.startsWith('/list/watchlater')) {
+    const app = document.querySelector('#app') || document.body;
+    const refresh = new MutationObserver(() => {
+      observer.disconnect();
+      observer.observe(root);
+      bind();
+    });
+    refresh.observe(app, {childList: true});
+    bind();
+  } else if (document.querySelector("#mirror-vdcon")) bind();
   else {
     const mounting = new MutationObserver(() => {
       if (!document.querySelector("#mirror-vdcon")) return;
